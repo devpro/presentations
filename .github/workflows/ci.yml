@@ -19,11 +19,11 @@ permissions:
 jobs:
   markup-lint:
     name: Markup
-    uses: devpro/github-workflow-parts/.github/workflows/reusable-markup-lint.yml@398cf79719f90e41e3407bc9f060e297629d800d
+    uses: devpro/github-workflow-parts/.github/workflows/reusable-markup-lint.yml@3383097f9def1240f0da277934cd3b8af5e88a9b
 
   build:
     name: Build
-    uses: devpro/github-workflow-parts/.github/workflows/reusable-pages-deployment.yml@398cf79719f90e41e3407bc9f060e297629d800d
+    uses: devpro/github-workflow-parts/.github/workflows/reusable-pages-deployment.yml@3383097f9def1240f0da277934cd3b8af5e88a9b
     with:
       # The Python tools go in a virtual environment of the run, which a runner without root can write.
       build-command: |
@@ -34,13 +34,13 @@ jobs:
       deploy: false
       site-path: dist
       task-enabled: true
-      workflow-parts-version: 398cf79719f90e41e3407bc9f060e297629d800d
+      workflow-parts-version: 3383097f9def1240f0da277934cd3b8af5e88a9b
 
   code-quality:
     name: Code
     # Without a Sonar project there is nothing to analyse against.
     if: vars.SONAR_PROJECT_KEY != ''
-    uses: devpro/github-workflow-parts/.github/workflows/reusable-node-quality.yml@398cf79719f90e41e3407bc9f060e297629d800d
+    uses: devpro/github-workflow-parts/.github/workflows/reusable-node-quality.yml@3383097f9def1240f0da277934cd3b8af5e88a9b
     with:
       sonar-enabled: true
       # The exports are generated files.
@@ -49,6 +49,6 @@ jobs:
       sonar-organization: ${{ vars.SONAR_ORG }}
       sonar-project-key: ${{ vars.SONAR_PROJECT_KEY }}
       sonar-project-name: presentations
-      workflow-parts-version: 398cf79719f90e41e3407bc9f060e297629d800d
+      workflow-parts-version: 3383097f9def1240f0da277934cd3b8af5e88a9b
     secrets:
       sonar-token: ${{ secrets.SONAR_TOKEN }}
